@@ -1,0 +1,12 @@
+{
+  "name": "ferban-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site institucional da Ferban Usinagem e Ferramentaria (Indaiatuba/SP). Estático; o build só gera a pasta dist/.",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node serve.js . 4185",
+    "preview": "node build.js && node serve.js dist 4186",
+    "imagens": "node scripts/gerar-imagens.cjs"
+  }
+}

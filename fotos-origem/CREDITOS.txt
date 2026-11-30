@@ -1,0 +1,17 @@
+De onde vieram as imagens (todas enviadas em 30/11/2026)
+========================================================
+Nao ha foto de banco de imagens neste site.
+
+  prototipo-hero.webp   esboco da hero; a foto da hero e um recorte dele
+  logo-ferban.webp      selo da Ferban (tem o erro "CONVENCIAL")
+
+  Catalogo do cliente:
+  estampo-pp                         estampo progressivo, pequeno porte
+  estampo-mp, estampo-mp-aberto      estampo progressivo, medio porte
+  estampo-gp, estampo-gp-aberto      estampo progressivo, grande porte
+  cravar, cravar-aberta              ferramenta para cravar
+  controle-1, controle-2             dispositivo de controle (so 427 e 406 px)
+  morsa                              morsa de precisao
+  disco-maquina, disco-bancada       discos de freio frisados e furados
+  disco-par, disco-montado,          capturas de tela de anuncio; as tarjas pretas
+  disco-ranhura                      foram cortadas. Confirmar se sao do cliente.

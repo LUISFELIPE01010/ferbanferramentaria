@@ -16,10 +16,9 @@ npm i --no-save sharp && npm run imagens   # refaz assets/img/ a partir de fotos
 
 ## A hero
 
-Segue `fotos-origem/prototipo-hero.webp`. A foto é um recorte do próprio esboço (668x354 px), e o
-painel azul da direita (`.hero__painel` no CSS) fica exatamente por cima do painel desenhado nela.
-Por isso o recorte em `scripts/gerar-imagens.cjs` e o `.hero__painel` precisam mudar juntos. Com a
-foto original em alta resolução, sem texto, a hero fica mais nítida em telas grandes.
+Segue `fotos-origem/prototipo-hero.webp`. A foto é de banco de imagens (Unsplash, ver
+`fotos-origem/CREDITOS.txt`), com o tom azul aplicado pelo `gerar-imagens.cjs` (`azul`). O painel
+azul da direita é desenhado no CSS (`.hero__painel`).
 
 ## Onde mudar
 

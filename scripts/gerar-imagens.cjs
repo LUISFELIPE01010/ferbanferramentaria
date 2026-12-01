@@ -16,14 +16,12 @@ const QUALIDADE = { webp: 80, avif: 54 };
 const G = [320, 480, 640];
 
 /* foco: 0 corta pelo topo, 1 pela base | recorte: [esq, topo, larg, alt] em px
-   nitidez: realce leve para a foto que precisa ser ampliada */
+   azul: 0 a 1, quanto do tom azul da marca entra na foto */
 const FOTOS = {
-  // A foto da hero e o pedaco do esboco aprovado. O painel azul e o texto que
-  // estao desenhados nela ficam cobertos pelo painel do site, que usa as mesmas
-  // medidas (.hero__painel no CSS). Nao mude este recorte sem mudar la.
-  'hero':         { de: 'prototipo-hero.webp', recorte: [612, 84, 668, 354], proporcao: 668 / 354, larguras: [668, 1000, 1336], nitidez: true },
-  // no celular: so a parte limpa da foto, sem o painel
-  'hero-celular': { de: 'prototipo-hero.webp', recorte: [612, 84, 446, 354], proporcao: 446 / 354, larguras: [446, 800], nitidez: true },
+  // banco de imagens (Unsplash), no tom azul do esboco. O recorte deixa a fresa
+  // no meio da area livre, fora do painel azul da direita
+  'hero':         { de: 'hero-fresa.jpg', recorte: [280, 400, 2880, 1526], proporcao: 668 / 354, larguras: [668, 1000, 1400, 1900, 2400], azul: 0.78 },
+  'hero-celular': { de: 'hero-fresa.jpg', recorte: [640, 190, 2230, 1770], proporcao: 446 / 354, larguras: [446, 800, 1200], azul: 0.78 },
 
   'srv-usinagem':     { de: 'disco-maquina.webp', proporcao: 1.5, larguras: [420, 640, 900], foco: 0.62 },
   'srv-ferramentaria':{ de: 'estampo-mp.webp',    proporcao: 1.5, larguras: [420, 640, 900], foco: 0.48 },
@@ -55,6 +53,19 @@ fs.mkdirSync(DESTINO, { recursive: true });
 const gerados = [];
 const gravar = async (img, arq) => { await img.toFile(path.join(DESTINO, arq)); gerados.push(path.join(DESTINO, arq)); };
 
+/* mapa de tons: sombras azul-marinho, meios-tons azul-aco, luzes quase brancas */
+async function azular(buf, forca) {
+  const T = [[0, 2, 14, 38], [0.3, 22, 58, 104], [0.6, 110, 153, 200], [0.82, 206, 225, 243], [1, 250, 253, 255]];
+  const { data, info } = await sharp(buf).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  for (let i = 0; i < data.length; i += 3) {
+    const l = (0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]) / 255;
+    let k = 1; while (k < T.length - 1 && l > T[k][0]) k++;
+    const a = T[k - 1], b = T[k], t = (l - a[0]) / (b[0] - a[0]);
+    for (let c = 0; c < 3; c++) data[i + c] = Math.round((a[c + 1] + (b[c + 1] - a[c + 1]) * t) * forca + (data[i + c] * 0.3 + l * 255 * 0.7) * (1 - forca));
+  }
+  return sharp(data, { raw: { width: info.width, height: info.height, channels: 3 } }).png().toBuffer();
+}
+
 async function salvar(nome, cfg) {
   let entrada = await sharp(path.join(ORIGEM, cfg.de)).removeAlpha().png().toBuffer();
   if (cfg.recorte) {
@@ -70,8 +81,8 @@ async function salvar(nome, cfg) {
   }
   for (const w of cfg.larguras) {
     let img = sharp(entrada).resize({ width: w, height: Math.round(w / cfg.proporcao), fit: cfg.encaixar ? 'contain' : 'cover', background: cfg.encaixar, kernel: 'lanczos3' });
-    if (cfg.nitidez) img = img.sharpen({ sigma: 0.8 });
-    const buf = await img.png().toBuffer();
+    let buf = await img.png().toBuffer();
+    if (cfg.azul) buf = await azular(buf, cfg.azul);
     for (const [f, quality] of Object.entries(QUALIDADE)) await gravar(sharp(buf)[f]({ quality }), `${nome}-${w}.${f}`);
   }
 }
@@ -96,8 +107,8 @@ async function fazerLogo() {
 
 async function fazerOg(selo) {
   const W = 1200, H = 630;
-  const foto = await sharp(path.join(ORIGEM, 'prototipo-hero.webp')).extract({ left: 612, top: 84, width: 446, height: 354 })
-    .resize({ width: 794, height: H, fit: 'cover' }).sharpen({ sigma: 0.8 }).toBuffer();
+  const foto = await azular(await sharp(path.join(ORIGEM, 'hero-fresa.jpg')).extract({ left: 640, top: 190, width: 2230, height: 1770 })
+    .resize({ width: 794, height: H, fit: 'cover' }).png().toBuffer(), 0.78);
   const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
     <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#f1f5fb"/><stop offset=".46" stop-color="#f1f5fb"/><stop offset=".7" stop-color="#f1f5fb" stop-opacity="0"/></linearGradient></defs>
     <rect width="${W}" height="${H}" fill="url(#g)"/><rect y="560" width="${W}" height="70" fill="${MARINHO}"/>

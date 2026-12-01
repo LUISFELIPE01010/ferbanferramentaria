@@ -1,11 +1,14 @@
-De onde vieram as imagens (todas enviadas em 30/11/2026)
+De onde vieram as imagens
 ========================================================
-Nao ha foto de banco de imagens neste site.
+Banco de imagens (so a hero):
+  hero-fresa.jpg        https://unsplash.com/photos/8MBTn3Z71zI  (autor: @jelly1024)
+                        Licenca Unsplash: uso comercial gratuito, sem credito
+                        obrigatorio. https://unsplash.com/license
 
-  prototipo-hero.webp   esboco da hero; a foto da hero e um recorte dele
+  prototipo-hero.webp   esboco da hero (so referencia)
   logo-ferban.webp      selo da Ferban (tem o erro "CONVENCIAL")
 
-  Catalogo do cliente:
+  Catalogo do cliente (enviado em 30/11/2026):
   estampo-pp                         estampo progressivo, pequeno porte
   estampo-mp, estampo-mp-aberto      estampo progressivo, medio porte
   estampo-gp, estampo-gp-aberto      estampo progressivo, grande porte

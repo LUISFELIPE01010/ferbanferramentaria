@@ -22,9 +22,15 @@ azul da direita é desenhado no CSS (`.hero__painel`).
 
 ## Estrutura da página
 
-Versão enxuta (pedido do cliente): Hero, faixa, Serviços, Sobre, Projetos (8 fotos), FAQ (5 perguntas) e
-Contato. As seções Estrutura, Como trabalhamos, Diferenciais e a faixa azul de CTA foram retiradas porque
-repetiam os Serviços e a faixa. As fotos delas continuam em `assets/img/` caso voltem.
+Versão enxuta, seguindo o site de referência que o cliente mandou: Hero, faixa, Serviços, Sobre, Projetos,
+FAQ (5 perguntas) e Contato. Títulos de seção centralizados com tracinho azul (`.sec-head--c`).
+
+- **Serviços**: três painéis escuros numerados ("01 · Usinagem"...) sobre a foto do serviço desfocada
+  (`.painel`), mais os cards de Soldas e Discos de freio.
+- **Projetos**: visor com uma foto grande, setas, deslize no celular e miniaturas (`#galeria`, bloco 5b do
+  `main.js`). Sem JavaScript, as 8 fotos aparecem uma embaixo da outra.
+- Saíram Estrutura, Como trabalhamos, Diferenciais e a faixa azul de CTA (repetiam os Serviços e a faixa).
+  As fotos delas continuam em `assets/img/` caso voltem.
 
 ## Onde mudar
 

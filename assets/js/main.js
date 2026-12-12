@@ -120,6 +120,35 @@
     entradas.forEach(function (el) { rev.observe(el); });
   }
 
+  /* ---------- 5b. Visor de projetos: miniaturas, setas e deslize ---------- */
+  var visor = $("#galeria");
+  if (visor) {
+    var itens = $$(".visor__item", visor);
+    var minis = $$(".visor__mini", visor);
+    var atual = 0;
+    var mostrar = function (n) {
+      atual = (n + itens.length) % itens.length;
+      itens.forEach(function (it, k) { it.classList.toggle("is-on", k === atual); });
+      minis.forEach(function (m, k) {
+        m.classList.toggle("is-on", k === atual);
+        if (k === atual) m.setAttribute("aria-current", "true"); else m.removeAttribute("aria-current");
+      });
+    };
+    minis.forEach(function (m, k) { m.addEventListener("click", function () { mostrar(k); }); });
+    $$(".visor__seta", visor).forEach(function (b) {
+      b.addEventListener("click", function () { mostrar(atual + Number(b.getAttribute("data-passo"))); });
+    });
+    var palco = $(".visor__palco", visor);
+    var x0 = null;
+    palco.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    palco.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 45) mostrar(atual + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  }
+
   /* ---------- 6. Formulario -> WhatsApp ---------- */
   var form = $("#form-orcamento");
   if (!form) return;

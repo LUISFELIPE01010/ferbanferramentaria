@@ -20,6 +20,12 @@ Segue `fotos-origem/prototipo-hero.webp`. A foto é de banco de imagens (Unsplas
 `fotos-origem/CREDITOS.txt`), com o tom azul aplicado pelo `gerar-imagens.cjs` (`azul`). O painel
 azul da direita é desenhado no CSS (`.hero__painel`).
 
+## Estrutura da página
+
+Versão enxuta (pedido do cliente): Hero, faixa, Serviços, Sobre, Projetos (8 fotos), FAQ (5 perguntas) e
+Contato. As seções Estrutura, Como trabalhamos, Diferenciais e a faixa azul de CTA foram retiradas porque
+repetiam os Serviços e a faixa. As fotos delas continuam em `assets/img/` caso voltem.
+
 ## Onde mudar
 
 - WhatsApp: `assets/js/main.js` (`var WHATSAPP`), os links `wa.me` e o `application/ld+json` do `index.html`.
@@ -30,7 +36,6 @@ azul da direita é desenhado no CSS (`.hero__painel`).
 
 - Logo corrigido: no selo está escrito "USINAGEM CONVENCIAL" (o certo é CONVENCIONAL). O emblema de
   engrenagem usado no esboço também não veio em arquivo.
-- Fotos da oficina e lista de máquinas para a seção Estrutura.
-- Origem das fotos `disco-par`, `disco-montado` e `disco-ranhura`: vieram como captura de tela de anúncio.
+- Fotos `disco-par`, `disco-montado` e `disco-ranhura` (captura de tela de anúncio): saíram da galeria na versão enxuta.
 - Se o preço do serviço de discos (R$ 350 o par, no catálogo) deve aparecer. Hoje não aparece.
 - E-mail, horário de atendimento, domínio e região atendida.

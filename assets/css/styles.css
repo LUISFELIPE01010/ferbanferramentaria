@@ -310,43 +310,7 @@ a.strip__item:hover{color:#9cc8ff}
 .sobre__foto{margin:0;position:relative;overflow:hidden;border-radius:var(--radius);background:var(--nv-900)}
 .sobre__foto img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .sobre__foto figcaption{position:absolute;inset:auto 0 0;padding:2.6rem 1.2rem .95rem;font-size:.88rem;font-weight:600;color:#fff;background:linear-gradient(to top,rgba(0,25,50,.92),rgba(0,25,50,0))}
-.destaques{margin-top:2rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-.destaques div{background:var(--paper);padding:1.1rem .9rem}
-.destaques b{display:block;font-family:var(--font-titulo);font-size:clamp(.95rem,1.6vw,1.12rem);font-weight:700;line-height:1.2}
-.destaques span{display:block;margin-top:.4rem;font-size:.78rem;font-weight:600;color:var(--muted-light)}
-@media (max-width:460px){
-  .destaques{grid-template-columns:minmax(0,1fr)}
-}
 @media (min-width:900px){ .sobre__grid{grid-template-columns:1fr 1fr;gap:3.4rem} }
-
-/* ---------- 9. Estrutura ---------- */
-.estrutura{background:var(--nv-900);color:#fff}
-.estrutura__grid{margin-top:2.4rem;display:grid;grid-template-columns:minmax(0,1fr);gap:2rem;align-items:start}
-.estrutura__fotos{display:grid;gap:.8rem}
-.estrutura__fotos img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius)}
-.estrutura__lista{display:grid;gap:1px;background:var(--line-dark)}
-.estrutura__lista > div{background:var(--nv-900);padding:1.2rem 0;display:flex;gap:1.1rem}
-.estrutura__lista svg{width:36px;height:36px;flex:none;color:#7db8ff;stroke-width:1.5}
-.estrutura__lista h3{font-size:1.08rem}
-.estrutura__lista p{margin-top:.35rem;font-size:.92rem;line-height:1.6;color:var(--muted-dark)}
-.estrutura__end{margin-top:1.4rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;background:var(--nv-700);border-radius:var(--radius);padding:1.2rem 1.4rem;font-size:.95rem;line-height:1.5}
-@media (min-width:640px){ .estrutura__fotos{grid-template-columns:1fr 1fr} }
-@media (min-width:960px){ .estrutura__grid{grid-template-columns:1.05fr 1fr;gap:3rem} .estrutura__fotos{grid-template-columns:1fr} }
-
-/* ---------- 10. Faixa escura / processo ---------- */
-.feature{position:relative;background:var(--nv-950);color:#fff;overflow:hidden}
-.feature__bg{position:absolute;inset:0;z-index:0}
-.feature__bg img{width:100%;height:100%;object-fit:cover;opacity:.4}
-.feature__bg::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,var(--nv-950) 8%,rgba(0,26,54,.93) 38%,rgba(0,26,54,.62) 75%,rgba(0,26,54,.45))}
-.feature .wrap{position:relative;z-index:1}
-.passos{margin-top:2.6rem;display:grid;gap:1px;background:var(--line-dark)}
-.passo{background:var(--nv-900);padding:1.5rem 1.3rem}
-.passo b{display:block;font-size:.78rem;font-weight:800;letter-spacing:.12em;color:var(--az-400)}
-.passo h3{margin-top:.7rem;font-size:1.02rem;text-transform:uppercase;letter-spacing:.02em}
-.passo p{margin-top:.5rem;font-size:.87rem;line-height:1.6;color:var(--muted-dark)}
-@media (min-width:700px){ .passos{grid-template-columns:repeat(2,1fr)} }
-@media (min-width:1100px){ .passos{grid-template-columns:repeat(5,1fr)} }
 
 /* ---------- 11. Projetos ---------- */
 .projetos{background:var(--paper)}
@@ -358,33 +322,15 @@ a.strip__item:hover{color:#9cc8ff}
 .galeria figcaption{position:relative;padding:.9rem 1rem 1.05rem;background:#fff;flex:1}
 .galeria figcaption b{display:block;font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--az-600)}
 .galeria figcaption h3{margin-top:.35rem;font-size:1.08rem}
-@media (min-width:640px){ .galeria{grid-template-columns:repeat(2,1fr)} }
-/* sao 15 fotos: 3 ou 5 colunas fecham sempre linhas cheias */
-@media (min-width:900px){ .galeria{grid-template-columns:repeat(3,1fr)} }
-@media (min-width:1280px){ .galeria{grid-template-columns:repeat(5,1fr)} .galeria figcaption h3{font-size:.98rem} }
-
-/* ---------- 12. Diferenciais ---------- */
-.porque{background:var(--mist)}
-.dif-grid{margin-top:2.4rem;display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
-.dif{background:#fff;padding:1.7rem 1.4rem;border-top:4px solid transparent;transition:border-color .22s ease}
-.dif:hover{border-top-color:var(--az-500)}
-.dif svg{width:36px;height:36px;color:var(--nv-700);stroke-width:1.5}
-.dif h3{margin-top:1rem;font-size:1.08rem}
-.dif p{margin-top:.55rem;font-size:.9rem;line-height:1.6;color:var(--muted-light)}
-@media (min-width:640px){ .dif-grid{grid-template-columns:repeat(2,1fr)} }
-@media (min-width:1024px){ .dif-grid{grid-template-columns:repeat(3,1fr)} }
-
-/* ---------- 13. CTA ---------- */
-/* faixa azul com texto branco */
-.cta{position:relative;background:var(--az-600);color:#fff;overflow:hidden}
-/* diagonal mais escura no canto, no mesmo angulo da hero */
-.cta::before{content:"";position:absolute;inset:0;background:var(--az-700);clip-path:polygon(78% 0,100% 0,100% 100%,70% 100%)}
-.cta__inner{position:relative;z-index:1;display:grid;gap:1.6rem;padding-block:clamp(3rem,5vw,4.2rem);align-items:center}
-.cta h2{font-size:clamp(1.7rem,3.6vw,2.6rem)}
-.cta p{margin-top:.8rem;color:rgba(255,255,255,.88);max-width:42rem;font-weight:500}
-.cta__actions{display:flex;flex-wrap:wrap;gap:.8rem}
-.cta .btn--nv{box-shadow:0 12px 24px -14px rgba(0,0,0,.6)}
-@media (min-width:1000px){ .cta__inner{grid-template-columns:1.4fr auto} }
+/* sao 8 fotos: 2 colunas (celular e tablet) ou 4 fecham sempre linhas cheias */
+.galeria{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:639px){
+  .galeria{gap:.6rem}
+  .galeria figcaption{padding:.65rem .7rem .8rem}
+  .galeria figcaption b{font-size:.62rem;letter-spacing:.08em}
+  .galeria figcaption h3{font-size:.9rem}
+}
+@media (min-width:1024px){ .galeria{grid-template-columns:repeat(4,1fr)} }
 
 /* ---------- 14. Contato ---------- */
 .contato{background:var(--paper)}
